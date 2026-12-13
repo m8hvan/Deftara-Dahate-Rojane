@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دەفتەرا داهاتی روژانە</title>
+  <title>دەفتەرا داهاتێ ڕۆژانە</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -538,6 +538,11 @@
       color: #334155;
     }
 
+    input::-webkit-calendar-picker-indicator,
+    input::-webkit-list-button {
+      display: none !important;
+      -webkit-appearance: none;
+    }
     input, select, textarea {
       width: 100%;
       padding: 11px 14px;
@@ -1100,14 +1105,14 @@
         <div class="brand">
           <div class="brand-logo">DDR</div>
           <div>
-            <h1>دەفتەرا داهاتی روژانە</h1>
+            <h1>دەفتەرا داهاتێ ڕۆژانە</h1>
             <p>سیستەمێ ڕێکخستنا داهات، خەرجی و تۆمارا دەینێن کارێ تە</p>
           </div>
         </div>
         <div class="header-actions no-print">
           <button class="btn-gold" onclick="printReport()">چاپکرن / PDF</button>
 
-          <span class="sync-status-pill" id="cloudSyncPill" title="رەوشا هەڤپشکرنا ڕاستەوخۆ">
+          <span class="sync-status-pill" id="cloudSyncPill" title="ڕەوشا هەڤپشکرنا ڕاستەوخۆ">
             <span class="sync-dot" id="cloudSyncDot"></span>
             <span id="cloudSyncText">نەبەستیە (لۆکاڵ)</span>
           </span>
@@ -1120,7 +1125,7 @@
 
   <main class="container">
     <div class="print-header-only">
-      <h2>دەفتەرا داهاتی روژانە</h2>
+      <h2>دەفتەرا داهاتێ ڕۆژانە</h2>
       <p>سیستەمێ ڕێکخستنا داهات، خەرجی و تۆمارا دەینێن کارێ تە</p>
       <p id="printDateLabel" style="margin-top:4px; font-weight:700;"></p>
     </div>
@@ -1132,7 +1137,7 @@
       <button class="main-tab-card active" id="tabBtnCash" onclick="switchTab('cash')">
         <div>
           <div class="tab-title">داهاتی روژانە</div>
-          <div class="tab-sub">تۆمارکرنا داهات و خەرجیێن رۆژانە</div>
+          <div class="tab-sub">تۆمارکرنا داهات و خەرجیێن ڕۆژانە</div>
         </div>
         <span class="tab-badge" id="badgeCashNet">0</span>
       </button>
@@ -1148,9 +1153,9 @@
       <button class="main-tab-card" id="tabBtnArchive" onclick="switchTab('archive')">
         <div>
           <div class="tab-title">ئەرشیڤ</div>
-          <div class="tab-sub">تۆمارێن رۆژێن بوری یێن خەزنکری</div>
+          <div class="tab-sub">تۆمارێن ڕۆژێن بوری یێن خەزنکری</div>
         </div>
-        <span class="tab-badge" id="badgeArchiveCount">0 رۆژ</span>
+        <span class="tab-badge" id="badgeArchiveCount">0 ڕۆژ</span>
       </button>
     </div>
 
@@ -1188,7 +1193,7 @@
           </div>
           <form id="cashForm" onsubmit="addCashEntry(event)">
             <div class="form-group">
-              <label for="cashDescription">وەسف / جوری فروتی</label>
+              <label for="cashDescription">وەسف / جورێ فرۆتنێ</label>
               <input type="text" id="cashDescription" placeholder="بۆ نموونە: قەلەم، کاغەز، کارتا کۆڕەکی..." required />
             </div>
 
@@ -1215,7 +1220,7 @@
           <div class="toolbar">
             <h2 style="font-size:1.06rem; font-weight:800;">لیستا داهات و خەرجییان</h2>
             <div class="toolbar-group no-print">
-              <input type="date" id="filterCashDate" onchange="renderCash()" title="فلتر ب رۆژێ" />
+              <input type="date" id="filterCashDate" onchange="renderCash()" title="فلتر ب ڕۆژێ" />
               <select id="filterCashType" onchange="renderCash()">
                 <option value="all">هەمی جور</option>
                 <option value="income">تەنێ داهات</option>
@@ -1230,8 +1235,9 @@
             <table>
               <thead>
                 <tr>
-                  <th>رۆژ</th>
-                  <th>وەسف / جوری فروتی</th>
+                  <th>#</th>
+                  <th>ڕۆژ</th>
+                  <th>وەسف / جورێ فرۆتنێ</th>
                   <th>بها</th>
                   <th>جور</th>
                   <th class="no-print">کریار</th>
@@ -1280,12 +1286,12 @@
       </style>
       <div class="debt-sub-grid no-print">
         <button class="sub-box-btn active" id="subBox_shop" onclick="selectDebtCategory('دەینێن روژانە ژ دکانی')">
-          <span class="sub-box-title">دەینێن روژانە ژ دکانی</span>
+          <span class="sub-box-title">دەینێن ڕۆژانە ژ دکانی</span>
           <span class="sub-box-total" id="catTotal_shop">0</span>
         </button>
 
         <button class="sub-box-btn" id="subBox_korek" onclick="selectDebtCategory('دەینێن کورەکی')">
-          <span class="sub-box-title">دەینێن کورەکی</span>
+          <span class="sub-box-title">دەینێن کۆڕەکی</span>
           <span class="sub-box-total" id="catTotal_korek">0</span>
         </button>
 
@@ -1303,12 +1309,12 @@
       <div class="grid-2">
         <div class="card no-print">
           <div class="card-header">
-            <h2 id="debtFormTitle">تۆمارکرن: دەینێن روژانە ژ دکانی</h2>
+            <h2 id="debtFormTitle">تۆمارکرن: دەینێن ڕۆژانە ژ دکانی</h2>
           </div>
           <form id="debtForm" onsubmit="addDebtEntry(event)">
             <select id="debtCategory" onchange="onDebtCategorySelectChange()" style="display:none;" aria-hidden="true">
-              <option value="دەینێن روژانە ژ دکانی">دەینێن روژانە ژ دکانی</option>
-              <option value="دەینێن کورەکی">دەینێن کورەکی</option>
+              <option value="دەینێن روژانە ژ دکانی">دەینێن ڕۆژانە ژ دکانی</option>
+              <option value="دەینێن کورەکی">دەینێن کۆڕەکی</option>
               <option value="Fastpay">Fastpay</option>
               <option value="Fib">Fib</option>
             </select>
@@ -1321,12 +1327,12 @@
 
 
             <div class="form-group">
-              <label for="debtItem">بابەت/کەل و پەل</label>
+              <label for="debtItem">بابەت / کەل و پەل</label>
               <input type="text" id="debtItem" placeholder="بۆ نموونە: قەلەم، کاغەز، کارتا کۆڕەکی..." required />
             </div>
 
             <div class="form-group">
-              <label for="debtAmount">بری بارەی</label>
+              <label for="debtAmount">بڕێ پارەی</label>
               <input type="number" id="debtAmount" step="any" min="0.01" placeholder="بۆ نموونە: 15000" required />
             </div>
 
@@ -1343,7 +1349,7 @@
 
         <div class="card">
           <div class="toolbar">
-            <h2 id="debtListTitle" style="font-size:1.06rem; font-weight:800;">دەینێن روژانە ژ دکانی</h2>
+            <h2 id="debtListTitle" style="font-size:1.06rem; font-weight:800;">دەینێن ڕۆژانە ژ دکانی</h2>
             <div class="toolbar-group no-print">
               <input type="text" id="debtSearch" oninput="renderDebts()" placeholder="گەڕیان ب ناڤی..." />
               <button class="btn-warning-soft" onclick="clearDebtSearch()">پاککرن</button>
@@ -1356,10 +1362,11 @@
             <table>
               <thead>
                 <tr>
+                  <th>#</th>
                   <th>ناڤێ کەسی</th>
-                  <th>بابەت/کەل و پەل</th>
-                  <th>بری بارەی</th>
-                  <th>رۆژ و سەعەت</th>
+                  <th>بابەت / کەل و پەل</th>
+                  <th>بڕێ پارەی</th>
+                  <th>ڕۆژ و دەمژمێر</th>
                   <th>تێبینی</th>
                   <th class="no-print">کریار</th>
                 </tr>
@@ -1378,7 +1385,7 @@
         <div class="person-lookup-card" style="margin-bottom:0;">
           <label for="crossCategoryPersonInput" style="color:#0369a1; margin-bottom:6px;">ناڤی بنڤیسە کا د کیژ خانان / بەشان دا دەیندارە</label>
           <div class="person-lookup-row">
-            <input type="text" id="crossCategoryPersonInput" list="personSuggestions" oninput="renderCrossCategoryLookup()" placeholder="بۆ نموونە: رەیان..." />
+            <input type="text" id="crossCategoryPersonInput" oninput="renderCrossCategoryLookup()" placeholder="" />
             <button type="button" class="btn-warning-soft" onclick="clearCrossCategoryLookup()">پاککرن</button>
           </div>
           <div id="crossCategoryLookupResult"></div>
@@ -1388,15 +1395,60 @@
 
     <!-- بەشێ سێیێ: ئەرشیڤ -->
     <section class="panel" id="panelArchive">
+      <style>
+        .archive-totals-bar {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+          margin-bottom: 16px;
+        }
+        @media (max-width: 640px) {
+          .archive-totals-bar {
+            grid-template-columns: 1fr;
+          }
+        }
+        .archive-total-card {
+          background: #f8fafc;
+          border: 1.5px solid var(--border);
+          border-radius: 14px;
+          padding: 12px 14px;
+          text-align: center;
+        }
+        .archive-total-card .at-lbl {
+          font-size: 0.78rem;
+          font-weight: 700;
+          color: var(--muted);
+        }
+        .archive-total-card .at-val {
+          font-size: 1.15rem;
+          font-weight: 800;
+          margin-top: 2px;
+        }
+      </style>
       <div class="card">
         <div class="toolbar">
           <div>
-            <h2 style="font-size:1.1rem; font-weight:800;">ئەرشیڤا رۆژێن بوری</h2>
-            <p style="font-size:0.82rem; color:var(--muted);">هەر دەمێ رۆژ ب دوماهی بهێت (00:00)، تۆمارێن رۆژێن بوری ب شێوەیەکێ ئۆتۆماتیک بۆ ڤێرێ دهێنە هنارتن</p>
+            <h2 style="font-size:1.1rem; font-weight:800;">ئەرشیڤا ڕۆژێن بوری</h2>
+            <p style="font-size:0.82rem; color:var(--muted);">هەر دەمێ ڕۆژ ب دوماهی بهێت (00:00)، تۆمارێن ڕۆژێن بوری ب شێوەیەکێ ئۆتۆماتیک بۆ ڤێرێ دهێنە هنارتن</p>
           </div>
           <div class="toolbar-group no-print">
-            <input type="date" id="filterArchiveDate" onchange="renderArchive()" title="گەڕیان ل دویڤ رۆژێ" />
-            <button class="btn-warning-soft" onclick="resetArchiveFilter()">هەمی رۆژ</button>
+            <input type="date" id="filterArchiveDate" onchange="renderArchive()" title="گەڕیان ل دویڤ ڕۆژێ" />
+            <button class="btn-warning-soft" onclick="resetArchiveFilter()">هەمی ڕۆژ</button>
+          </div>
+        </div>
+
+        <div class="archive-totals-bar" id="archiveTotalsBar">
+          <div class="archive-total-card">
+            <div class="at-lbl" id="archiveIncomeLabel">کۆمێ داهاتی (ئەرشیڤ)</div>
+            <div class="at-val text-green" id="archiveTotalIncome">0</div>
+          </div>
+          <div class="archive-total-card">
+            <div class="at-lbl" id="archiveExpenseLabel">کۆمێ خەرجیێ (ئەرشیڤ)</div>
+            <div class="at-val text-red" id="archiveTotalExpense">0</div>
+          </div>
+          <div class="archive-total-card">
+            <div class="at-lbl" id="archiveNetLabel">سافیێ ئەرشیڤی</div>
+            <div class="at-val text-teal" id="archiveTotalNet">0</div>
           </div>
         </div>
 
@@ -1457,7 +1509,7 @@
           </div>
 
           <div class="form-group">
-            <label for="adjustAmount">بری بارەی</label>
+            <label for="adjustAmount">بڕێ پارەی</label>
             <input type="number" id="adjustAmount" step="any" min="0.01" placeholder="بۆ نموونە: 5000" required />
           </div>
 
@@ -1729,8 +1781,8 @@
       }
 
       const confirmMsg = dateFilter
-        ? `دێ هەمی مامەلەیێن رۆژا (${dateFilter}) چنە ناڤ ئەرشیڤی و ژ لیستا رۆژانە دێ پاقژ بن. بەردەوام بی؟`
-        : `دێ هەمی مامەلەیێن نۆکە (${toArchive.length} مامەلە) ل دویڤ رۆژێن وان چنە ناڤ ئەرشیڤی و دەفتەرا رۆژانە دێ بۆ رۆژەکا نووی پاقژ بیت. بەردەوام بی؟`;
+        ? `دێ هەمی مامەلەیێن ڕۆژا (${dateFilter}) چنە ناڤ ئەرشیڤی و ژ لیستا ڕۆژانە دێ پاقژ بن. بەردەوام بی؟`
+        : `دێ هەمی مامەلەیێن نۆکە (${toArchive.length} مامەلە) ل دویڤ ڕۆژێن وان چنە ناڤ ئەرشیڤی و دەفتەرا ڕۆژانە دێ بۆ ڕۆژەکا نووی پاقژ بیت. بەردەوام بی؟`;
 
       if (!confirm(confirmMsg)) return;
 
@@ -1742,7 +1794,7 @@
     }
 
     function restoreArchiveDay(dateStr) {
-      if (!confirm(`دێ تۆمارێن رۆژا (${dateStr}) ڤەگەڕنە ناڤ لیستا داهاتێ روژانە. بەردەوام بی؟`)) return;
+      if (!confirm(`دێ تۆمارێن ڕۆژا (${dateStr}) ڤەگەڕنە ناڤ لیستا داهاتێ روژانە. بەردەوام بی؟`)) return;
       const items = state.archive.filter(i => i.date === dateStr);
       state.cash.push(...items);
       state.archive = state.archive.filter(i => i.date !== dateStr);
@@ -1750,7 +1802,7 @@
     }
 
     function deleteArchiveDay(dateStr) {
-      if (!confirm(`دڵنیای کو هەمی ئەرشیڤێ رۆژا (${dateStr}) ئێکجاری ژێببەی؟`)) return;
+      if (!confirm(`دڵنیای کو هەمی ئەرشیڤێ ڕۆژا (${dateStr}) ئێکجاری ژێببەی؟`)) return;
       state.archive = state.archive.filter(i => i.date !== dateStr);
       saveState();
     }
@@ -1773,17 +1825,37 @@
 
       if (!person || !item || !amount || amount <= 0) return;
 
-      state.debts.push({
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        category,
-        person,
-        item,
-        action,
-        amount,
-        date,
-        time,
-        note
-      });
+      const existingPersonDebt = state.debts.find(
+        d => d.category === category && d.person.trim().toLowerCase() === person.toLowerCase() && d.action === "lend"
+      );
+
+      if (existingPersonDebt) {
+        existingPersonDebt.amount = (Number(existingPersonDebt.amount) || 0) + amount;
+        if (item && item !== "-") {
+          existingPersonDebt.item = existingPersonDebt.item && existingPersonDebt.item !== "-"
+            ? `${existingPersonDebt.item} ، ${item}`
+            : item;
+        }
+        if (note && note !== "-") {
+          existingPersonDebt.note = existingPersonDebt.note && existingPersonDebt.note !== "-"
+            ? `${existingPersonDebt.note} | ${note}`
+            : note;
+        }
+        existingPersonDebt.date = date;
+        existingPersonDebt.time = time;
+      } else {
+        state.debts.push({
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          category,
+          person,
+          item,
+          action,
+          amount,
+          date,
+          time,
+          note
+        });
+      }
 
       activeDebtCategory = category;
       document.getElementById("debtPerson").value = "";
@@ -1889,7 +1961,7 @@
 
       document.getElementById("badgeCashNet").textContent = formatMoney(net);
       document.getElementById("badgeDebtTotal").textContent = formatMoney(totalDebt);
-      document.getElementById("badgeArchiveCount").textContent = `${uniqueArchiveDays} رۆژ`;
+      document.getElementById("badgeArchiveCount").textContent = `${uniqueArchiveDays} ڕۆژ`;
 
       document.getElementById("catTotal_shop").textContent = formatMoney(shopDebt);
       document.getElementById("catTotal_korek").textContent = formatMoney(korekDebt);
@@ -1909,16 +1981,17 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">چ مامەلەیەک د لیستا نۆکە دا نینن.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">چ مامەلەیەک د لیستا نۆکە دا نینن.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => {
+      tbody.innerHTML = filtered.map((item, idx) => {
         const isInc = item.type === "income";
         const desc = item.description || item.note || item.source || "-";
         const price = Number(item.price ?? item.amount) || 0;
         return `
           <tr>
+            <td style="font-weight:800; color:var(--muted); width:42px;">${idx + 1}</td>
             <td>${formatDateWithTime(item.date, item.time)}</td>
             <td style="font-weight:700">${escapeHtml(desc)}</td>
             <td class="${isInc ? "text-green" : "text-red"}" style="font-weight:800">${isInc ? "+" : "-"}${formatMoney(price)}</td>
@@ -1926,7 +1999,7 @@
             <td class="no-print"><button class="btn-danger-soft" onclick="deleteCashEntry('${item.id}')">ژێبرن</button></td>
           </tr>
         `;
-      }).join("") + `</div>`;
+      }).join("");
     }
 
     function renderDebts() {
@@ -1948,39 +2021,78 @@
 
       if (boxesEl) boxesEl.innerHTML = "";
 
-      const filteredRows = state.debts
-        .filter(item =>
-          item.category === activeDebtCategory &&
-          (!search || item.person.toLowerCase().includes(search))
-        )
+      // Group entries by person within activeDebtCategory so each person has ONE account row with their updated balance
+      const personGroups = {};
+      for (const entry of state.debts) {
+        if (entry.category !== activeDebtCategory) continue;
+        const key = entry.person.trim();
+        if (!personGroups[key]) {
+          personGroups[key] = {
+            person: key,
+            balance: 0,
+            items: [],
+            notes: [],
+            latestDate: entry.date || "-",
+            latestTime: entry.time || "",
+            entries: []
+          };
+        }
+        const grp = personGroups[key];
+        const amt = Number(entry.amount) || 0;
+        if (entry.action === "lend") {
+          grp.balance += amt;
+        } else {
+          grp.balance -= amt;
+        }
+        if (entry.item && entry.item !== "-" && entry.item !== "زێدەکرنا دەینی" && entry.item !== "کێمکرنا دەینی / دانەوە") {
+          grp.items.push(entry.item);
+        }
+        if (entry.note && entry.note !== "-" && entry.note !== "زێدەکرن لسەر ناڤی دەینداری" && entry.note !== "کێمکرن ژ دەینێ دەینداری") {
+          grp.notes.push(entry.note);
+        }
+        if (entry.date) {
+          grp.latestDate = entry.date;
+          grp.latestTime = entry.time || "";
+        }
+        grp.entries.push(entry);
+      }
+
+      const groupedList = Object.values(personGroups)
+        .filter(grp => grp.balance > 0)
+        .filter(grp => !search || grp.person.toLowerCase().includes(search))
         .sort((a, b) => {
-          const aPin = PINNED_DEBTORS.includes(a.person.trim());
-          const bPin = PINNED_DEBTORS.includes(b.person.trim());
+          const aPin = PINNED_DEBTORS.includes(a.person);
+          const bPin = PINNED_DEBTORS.includes(b.person);
           if (aPin && !bPin) return -1;
           if (!aPin && bPin) return 1;
           return 0;
         });
 
-      if (filteredRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">چ هویرکاریێن دەینی د ڤی بەشی دا نینن.</td></tr>`;
+      if (groupedList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">چ هویرکاریێن دەینی د ڤی بەشی دا نینن.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filteredRows.map(entry => {
-        const isLend = entry.action === "lend";
-        const itemDesc = entry.item || "-";
-        const safeName = escapeHtml(entry.person).replace(/'/g, "\\'");
+      tbody.innerHTML = groupedList.map((grp, idx) => {
+        const safeName = escapeHtml(grp.person).replace(/'/g, "\\'");
+        const itemsText = grp.items.length > 0 ? grp.items.join(" ، ") : "-";
+        const notesText = grp.notes.length > 0 ? grp.notes.join(" | ") : "-";
+        const bal = grp.balance;
+        const balClass = bal > 0 ? "text-red" : "text-green";
+        const balDisplay = bal > 0 ? formatMoney(bal) : (bal === 0 ? "0 (پاقژ بوو)" : formatMoney(bal));
+
         return `
           <tr>
-            <td style="font-weight:800; cursor:pointer;" onclick="selectPersonFilter('${safeName}')" title="کلیک بکە بۆ گەڕیان ب ناڤێ ڤی کەسی">${escapeHtml(entry.person)}</td>
-            <td style="font-weight:700">${escapeHtml(itemDesc)}</td>
-            <td class="${isLend ? "text-red" : "text-green"}" style="font-weight:800">${formatMoney(entry.amount)}</td>
-            <td>${formatDateWithTime(entry.date || "-", entry.time)}</td>
-            <td>${escapeHtml(entry.note || "-")}</td>
+            <td style="font-weight:800; color:var(--muted); width:42px;">${idx + 1}</td>
+            <td style="font-weight:800; cursor:pointer;" onclick="selectPersonFilter('${safeName}')" title="کلیک بکە بۆ پشکنینا ناڤێ ڤی کەسی">${escapeHtml(grp.person)}</td>
+            <td style="font-weight:700">${escapeHtml(itemsText)}</td>
+            <td class="${balClass}" style="font-weight:800; font-size:0.96rem;">${balDisplay}</td>
+            <td>${formatDateWithTime(grp.latestDate, grp.latestTime)}</td>
+            <td>${escapeHtml(notesText)}</td>
             <td class="no-print" style="white-space:nowrap;">
               <button type="button" class="btn-mini-add" onclick="openDebtAdjustModal('${safeName}', 'increase')">+ زێدە</button>
               <button type="button" class="btn-mini-sub" onclick="openDebtAdjustModal('${safeName}', 'decrease')">- کێم</button>
-              <button type="button" class="btn-danger-soft" onclick="deleteDebtEntry('${entry.id}')">ژێبرن</button>
+              <button type="button" class="btn-danger-soft" onclick="deletePersonDebts('${safeName}')">ژێبرن</button>
             </td>
           </tr>
         `;
@@ -1997,25 +2109,54 @@
       }
     }
 
+    function updateArchiveTotalsDisplay(itemsForTotals, isFilteredDate) {
+      let inc = 0;
+      let exp = 0;
+      for (const it of itemsForTotals) {
+        const val = Number(it.price ?? it.amount) || 0;
+        if (it.type === "income") inc += val;
+        else exp += val;
+      }
+      const net = inc - exp;
+
+      const incEl = document.getElementById("archiveTotalIncome");
+      const expEl = document.getElementById("archiveTotalExpense");
+      const netEl = document.getElementById("archiveTotalNet");
+      const incLbl = document.getElementById("archiveIncomeLabel");
+      const expLbl = document.getElementById("archiveExpenseLabel");
+      const netLbl = document.getElementById("archiveNetLabel");
+
+      if (incEl) incEl.textContent = formatMoney(inc);
+      if (expEl) expEl.textContent = formatMoney(exp);
+      if (netEl) netEl.textContent = formatMoney(net);
+
+      const suffix = isFilteredDate ? ` (${isFilteredDate})` : " (هەمی ئەرشیڤ)";
+      if (incLbl) incLbl.textContent = "کۆمێ داهاتی" + suffix;
+      if (expLbl) expLbl.textContent = "کۆمێ خەرجیێ" + suffix;
+      if (netLbl) netLbl.textContent = "سافی" + suffix;
+    }
+
     function renderArchive() {
       const dateFilter = document.getElementById("filterArchiveDate").value;
       const container = document.getElementById("archiveContainer");
 
       if (!dateFilter) {
-        container.innerHTML = `<div class="empty-state">رۆژەکێ ژ خانا بەروارێ هەلبژێرە دا تۆمارێن وێ رۆژێ ژ ئەرشیڤی بۆ تە دیار بن.</div>`;
+        updateArchiveTotalsDisplay(state.archive, false);
+        container.innerHTML = `<div class="empty-state">ڕۆژەکێ ژ خانا ڕێکەفتێ هەلبژێرە دا تۆمارێن وێ ڕۆژێ ژ ئەرشیڤی بۆ تە دیار بن.</div>`;
         return;
       }
 
       const filtered = state.archive.filter(item => item.date === dateFilter);
+      updateArchiveTotalsDisplay(filtered, dateFilter);
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">چ تۆمارەک بۆ رۆژا (${escapeHtml(dateFilter)}) د ناڤ ئەرشیڤی دا نینن.</div>`;
+        container.innerHTML = `<div class="empty-state">چ تۆمارەک بۆ ڕۆژا (${escapeHtml(dateFilter)}) د ناڤ ئەرشیڤی دا نینن.</div>`;
         return;
       }
 
       const groups = {};
       for (const item of filtered) {
-        const d = item.date || "بێ رۆژ";
+        const d = item.date || "بێ ڕۆژ";
         if (!groups[d]) groups[d] = [];
         groups[d].push(item);
       }
@@ -2034,12 +2175,13 @@
         const dayNet = dayIncome - dayExpense;
         const safeId = dateStr.replace(/[^a-zA-Z0-9_-]/g, "_") + "_" + idx;
 
-        const rowsHtml = items.map(it => {
+        const rowsHtml = items.map((it, rIdx) => {
           const isInc = it.type === "income";
           const desc = it.description || it.note || it.source || "-";
           const price = Number(it.price ?? it.amount) || 0;
           return `
             <tr>
+              <td style="font-weight:800; color:var(--muted); width:42px;">${rIdx + 1}</td>
               <td style="font-weight:700">${escapeHtml(desc)}</td>
               <td class="${isInc ? "text-green" : "text-red"}" style="font-weight:800; white-space:nowrap;">${isInc ? "+" : "-"}${formatMoney(price)}</td>
               <td><span class="badge ${isInc ? "badge-income" : "badge-expense"}">${isInc ? "داهات" : "خەرجی"}</span></td>
@@ -2051,7 +2193,7 @@
         return `
           <div class="archive-day-card expanded" id="archCard_${safeId}">
             <div class="archive-day-top" onclick="toggleArchiveCard('${safeId}')">
-              <span class="archive-date-badge">رۆژ: ${escapeHtml(dateStr)}</span>
+              <span class="archive-date-badge">ڕۆژ: ${escapeHtml(dateStr)}</span>
               <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">${items.length} مامەلە</span>
             </div>
 
@@ -2083,10 +2225,11 @@
                 <table>
                   <thead>
                     <tr>
-                      <th>وەسف / جوری فروتی</th>
+                      <th>#</th>
+                      <th>وەسف / جورێ فرۆتنێ</th>
                       <th>بها</th>
                       <th>جور</th>
-                      <th>سەعەت</th>
+                      <th>دەمژمێر</th>
                     </tr>
                   </thead>
                   <tbody>${rowsHtml}</tbody>
@@ -2099,9 +2242,10 @@
     }
 
 
-    function openDebtAdjustModal(person, mode) {
+    function openDebtAdjustModal(person, mode, targetCategory = null) {
+      const chosenCategory = targetCategory || activeDebtCategory;
       document.getElementById("adjustPersonName").value = person;
-      document.getElementById("adjustCategoryName").value = activeDebtCategory;
+      document.getElementById("adjustCategoryName").value = chosenCategory;
       document.getElementById("adjustMode").value = mode;
       document.getElementById("adjustPersonDisplay").value = person;
       document.getElementById("adjustAmount").value = "";
@@ -2133,23 +2277,50 @@
       const category = document.getElementById("adjustCategoryName").value;
       const mode = document.getElementById("adjustMode").value;
       const amount = parseFloat(document.getElementById("adjustAmount").value);
-      const itemText = document.getElementById("adjustItem").value.trim() ||
-        (mode === "increase" ? "زێدەکرنا دەینی" : "کێمکرنا دەینی");
+      const rawItem = document.getElementById("adjustItem").value.trim();
+      const isDefaultLabel =
+        !rawItem ||
+        rawItem === "زێدەکرنا دەینی" ||
+        rawItem === "کێمکرنا دەینی" ||
+        rawItem === "کێمکرنا دەینی / دانەوە";
 
       if (!person || !amount || amount <= 0) return;
 
-      state.debts.push({
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        category,
-        person,
-        item: itemText,
-        action: mode === "increase" ? "lend" : "pay",
-        amount,
-        date: getTodayDateStr(),
-        time: getNowTimeStr(),
-        note: mode === "increase" ? "زێدەکرن لسەر ناڤی دەینداری" : "کێمکرن ژ دەینێ دەینداری"
-      });
+      // Strictly target ONLY the selected category and exact person name; never touch other categories
+      const existing = state.debts.find(
+        d => d.category === category && d.person.trim().toLowerCase() === person.toLowerCase() && d.action === "lend"
+      );
 
+      if (existing) {
+        if (mode === "increase") {
+          existing.amount = (Number(existing.amount) || 0) + amount;
+        } else {
+          existing.amount = Math.max(0, (Number(existing.amount) || 0) - amount);
+        }
+        if (!isDefaultLabel) {
+          existing.item = existing.item && existing.item !== "-"
+            ? `${existing.item} ، ${rawItem}`
+            : rawItem;
+        }
+        existing.date = getTodayDateStr();
+        existing.time = getNowTimeStr();
+      } else {
+        state.debts.push({
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          category,
+          person,
+          item: isDefaultLabel ? "-" : rawItem,
+          action: mode === "increase" ? "lend" : "pay",
+          amount,
+          date: getTodayDateStr(),
+          time: getNowTimeStr(),
+          note: "-"
+        });
+      }
+
+      if (category && DEBT_CATEGORIES.includes(category)) {
+        activeDebtCategory = category;
+      }
       closeDebtAdjustModal();
       saveState();
     }
@@ -2257,13 +2428,14 @@
 
       // 2. Cash table (all current daily records)
       const cashRows = state.cash.length === 0
-        ? `<tr><td colspan="4" style="text-align:center; color:#64748b;">چ مامەلەیەک د داهاتێ روژانە دا نینن.</td></tr>`
-        : state.cash.map(item => {
+        ? `<tr><td colspan="5" style="text-align:center; color:#64748b;">چ مامەلەیەک د داهاتێ ڕۆژانە دا نینن.</td></tr>`
+        : state.cash.map((item, cIdx) => {
             const isInc = item.type === "income";
             const desc = item.description || item.note || item.source || "-";
             const price = Number(item.price ?? item.amount) || 0;
             return `
               <tr>
+                <td style="font-weight:800; width:36px;">${cIdx + 1}</td>
                 <td>${escapeHtml(item.date || "-")}${item.time ? " (" + escapeHtml(item.time) + ")" : ""}</td>
                 <td style="font-weight:700;">${escapeHtml(desc)}</td>
                 <td class="${isInc ? "text-green" : "text-red"}" style="font-weight:800;">${isInc ? "+" : "-"}${formatMoney(price)}</td>
@@ -2277,11 +2449,12 @@
         const catTotal = getCategoryTotalDebt(cat);
         const catItems = state.debts.filter(d => d.category === cat);
         const rows = catItems.length === 0
-          ? `<tr><td colspan="5" style="text-align:center; color:#64748b;">چ دەینەک د ڤی بەشی دا نینن.</td></tr>`
-          : catItems.map(entry => {
+          ? `<tr><td colspan="6" style="text-align:center; color:#64748b;">چ دەینەک د ڤی بەشی دا نینن.</td></tr>`
+          : catItems.map((entry, dIdx) => {
               const isLend = entry.action === "lend";
               return `
                 <tr>
+                  <td style="font-weight:800; width:36px;">${dIdx + 1}</td>
                   <td style="font-weight:800;">${escapeHtml(entry.person)}</td>
                   <td>${escapeHtml(entry.item || "-")}</td>
                   <td class="${isLend ? "text-red" : "text-green"}" style="font-weight:800;">${isLend ? "+" : "-"}${formatMoney(entry.amount)}</td>
@@ -2299,10 +2472,11 @@
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>ناڤێ کەسی</th>
                 <th>بابەت / کەل و پەل</th>
-                <th>بری بارەی</th>
-                <th>رۆژ و سەعەت</th>
+                <th>بڕێ پارەی</th>
+                <th>ڕۆژ و دەمژمێر</th>
                 <th>تێبینی</th>
               </tr>
             </thead>
@@ -2314,7 +2488,7 @@
       // 4. Archive (all archived days grouped by date)
       const groups = {};
       for (const item of state.archive) {
-        const d = item.date || "بێ رۆژ";
+        const d = item.date || "بێ ڕۆژ";
         if (!groups[d]) groups[d] = [];
         groups[d].push(item);
       }
@@ -2331,12 +2505,13 @@
               else dExp += v;
             }
             const dNet = dInc - dExp;
-            const rows = items.map(it => {
+            const rows = items.map((it, aIdx) => {
               const isInc = it.type === "income";
               const desc = it.description || it.note || it.source || "-";
               const price = Number(it.price ?? it.amount) || 0;
               return `
                 <tr>
+                  <td style="font-weight:800; width:36px;">${aIdx + 1}</td>
                   <td style="font-weight:700;">${escapeHtml(desc)}</td>
                   <td class="${isInc ? "text-green" : "text-red"}" style="font-weight:800;">${isInc ? "+" : "-"}${formatMoney(price)}</td>
                   <td>${isInc ? "داهات" : "خەرجی"}</td>
@@ -2347,16 +2522,17 @@
 
             return `
               <div class="print-sub-title">
-                <span>رۆژ: ${escapeHtml(dateStr)} (${items.length} مامەلە)</span>
+                <span>ڕۆژ: ${escapeHtml(dateStr)} (${items.length} مامەلە)</span>
                 <span>داهات: ${formatMoney(dInc)} | خەرجی: ${formatMoney(dExp)} | سافی: ${formatMoney(dNet)}</span>
               </div>
               <table>
                 <thead>
                   <tr>
-                    <th>وەسف / جوری فروتی</th>
+                    <th>#</th>
+                    <th>وەسف / جورێ فرۆتنێ</th>
                     <th>بها</th>
                     <th>جور</th>
-                    <th>سەعەت</th>
+                    <th>دەمژمێر</th>
                   </tr>
                 </thead>
                 <tbody>${rows}</tbody>
@@ -2392,8 +2568,9 @@
           <table>
             <thead>
               <tr>
-                <th>رۆژ و سەعەت</th>
-                <th>وەسف / جوری فروتی</th>
+                <th>#</th>
+                <th>ڕۆژ و دەمژمێر</th>
+                <th>وەسف / جورێ فرۆتنێ</th>
                 <th>بها</th>
                 <th>جور</th>
               </tr>
@@ -2412,8 +2589,8 @@
 
         <div class="print-sec">
           <div class="print-sec-title">
-            <span>٣. ئەرشیڤا رۆژێن بوری</span>
-            <span>${sortedDates.length} رۆژ</span>
+            <span>٣. ئەرشیڤا ڕۆژێن بوری</span>
+            <span>${sortedDates.length} ڕۆژ</span>
           </div>
           ${archiveHtml}
         </div>
